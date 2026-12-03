@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Values.ollama.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    group: {{ .Values.app.group }}
+  annotations:
+    cert-manager.io/cluster-issuer: "incommon"
+spec:
+  ingressClassName: nginx-internal
+  tls:
+    - hosts:
+      - {{ .Values.ollama.tls.fqdn }}
+      secretName: {{ .Values.ollama.tls.secretName }}
+  rules:
+  - host: {{ .Values.ollama.tls.fqdn }}
+    http:
+      paths:
+      - path: {{ .Values.ollama.path }}
+        pathType: Prefix
+        backend:
+          service:
+            name: ollama-service
+            port:
+              number: {{ .Values.ollama.container.port }}
