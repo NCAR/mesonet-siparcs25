@@ -120,6 +120,10 @@ ollama:
   volume:
     name: ollama-pvc
     size: 10Gi
+  tls:
+    fqdn: ollama.mesonet.k8s.ucar.edu
+    secretName: ollama-tls-cert
+  path: /
 pgadmin:
   name: pgadmin4
   replicaCount: 1
